@@ -1,0 +1,19 @@
+{
+  "name": "processor",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "tsc -b && node dist/index.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.8.2",
+    "@types/express": "^5.0.6",
+    "express": "^5.2.1",
+    "kafkajs": "^2.2.4",
+    "prisma": "^6.8.2"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": ""
+}

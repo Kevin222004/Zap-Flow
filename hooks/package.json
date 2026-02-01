@@ -1,0 +1,21 @@
+{
+  "name": "hooks",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "tsc -b && node dist/index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@prisma/client": "^6.8.2",
+    "@types/express": "^5.0.6",
+    "express": "^5.2.1",
+    "prisma": "^6.8.2"
+  },
+  "devDependencies": {
+    "dotenv": "^17.2.3"
+  }
+}

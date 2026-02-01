@@ -1,0 +1,28 @@
+import {PrismaClient} from "@prisma/client";
+
+const prismaClient = new PrismaClient();
+
+async function main() {
+    await prismaClient.availableAction.create({
+        data: {
+            id: "email",
+            name: "Email",
+            image: "https://cdn.pixabay.com/photo/2016/01/26/17/15/gmail-1162901_1280.png"
+        }
+    })
+    await prismaClient.availableAction.create({
+        data: {
+            id: "send-sol",
+            name: "Solana",
+            image: "https://t4.ftcdn.net/jpg/10/07/56/63/360_F_1007566365_53UZszxYkvhblIWuMPfBmwQezeDryXeg.jpg"
+        }
+    })
+    await prismaClient.availableTrigger.create({
+        data: {
+            id: "webhook",
+            name: "Webhook",
+            image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVQtyw3YP4pW8owoHsGyCI2o8POL2m7Hf9NA&s"
+        }
+    })
+
+}

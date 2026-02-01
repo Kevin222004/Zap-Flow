@@ -1,0 +1,92 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id       Int     @id @default(autoincrement())
+  name     String
+  email    String
+  password String
+  zaps    Zap[]
+}
+
+// so in notes and diagram u see
+// every zap has one trigger and multiple actions
+model Zap {
+  id        String @id @default(uuid())
+  triggerId String
+  trigger   Trigger?
+  actions   Action[]
+  zapRuns   ZapRun[]
+  userId    Int
+  user User @relation(fields: [userId], references: [id])
+}
+
+// every trigger belongs to one zap
+// every action belongs to one zap
+// each trigger is type of one available trigger(googcalender, gmail, webhook)
+model Trigger {
+  id      String @id @default(uuid())
+  zapId   String @unique
+  triggerId String
+  metadata Json @default("{}")
+  type    AvailableTrigger @relation(fields: [triggerId], references: [id])
+  zap     Zap @relation(fields: [zapId], references: [id])
+}
+
+
+// all the available triggers like googcalender, gmail, webhook this is table for them for type
+model AvailableTrigger {
+  id       String @id @default(uuid())
+  name     String
+  Triggers Trigger[]
+  image    String
+}
+
+// each action is type of one available action(googcalender, gmail, webhook)
+model Action {
+  id        String @id @default(uuid())
+  actionId  String
+  zapId     String
+  metadata Json @default("{}")
+  zap Zap @relation(fields: [zapId], references: [id])
+  type AvailableAction @relation(fields: [actionId], references: [id])
+  sortingOrder Int @default(0)
+}
+
+// all the available actions like googcalender, gmail, webhook this is table for them for type
+model AvailableAction {
+  id      String @id @default(uuid())
+  name    String
+  image    String
+  action Action[]
+}
+
+// this zaprun is when the zap triggered
+model ZapRun {
+  id        String   @id @default(uuid())
+  zapId     String
+  metaData  Json
+  zap       Zap      @relation(fields: [zapId], references: [id])
+  zapRunOutbox ZapRunOutbox?
+}
+
+
+model ZapRunOutbox {
+  id        String   @id @default(uuid())
+  zapRunId  String   @unique
+  zapRun    ZapRun   @relation(fields: [zapRunId], references: [id])
+}
+
+

@@ -1,0 +1,23 @@
+{
+  "name": "worker",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "tsc -b && node dist/index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@prisma/client": "^6.8.2",
+    "@solana/web3.js": "^1.98.4",
+    "@types/express": "^5.0.6",
+    "@types/nodemailer": "^7.0.4",
+    "bs58": "^6.0.0",
+    "express": "^5.2.1",
+    "kafkajs": "^2.2.4",
+    "nodemailer": "^7.0.12",
+    "prisma": "^6.8.2"
+  }
+}
